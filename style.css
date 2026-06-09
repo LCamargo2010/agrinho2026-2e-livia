@@ -1,25 +1,170 @@
 /*reset de página*/
-*{
-    margin:0; /*zerando a margem geral*/
-}
-.cabecalho{
-    background-color: greenyellow; /*cor de fundo:verdelimao*/
-    display:flex; /*disposição dos elementos: flexivel*/
-    justify-content: space-between; /*espaço entre os elementos*/
-    align-items: center;
-}
-.cabecalho-titulo{
-    color:white;
-    padding:10px
-}
-span{
-    font-weight: bold;
-    color:red;
+* {
+  margin: 0;
+  /*zerando a margem geral*/
 }
 
-.cabecalho-itens{
-    display:flex;
+.cabecalho {
+  background-color: rgba(47, 89, 255, 0.295);
+  /*cor de fundo:verdelimao*/
+  display: flex;
+  /*disposição dos elementos: flexivel*/
+  justify-content: space-between;
+  /*espaço entre os elementos*/
+  align-items: center;
 }
-.cabecalho-itens-menu{
-    padding:20px;
+
+.cabecalho-titulo {
+  color: rgb(255, 255, 255);
+  padding: 10px
+}
+
+span {
+  font-weight: bold;
+  color: red;
+}
+
+.cabecalho-itens {
+  display: flex;
+}
+
+.cabecalho-itens-menu {
+  padding: 20px;
+}
+
+.conteudo-principal {
+  display: block;
+  unicode-bidi: isolate;
+}
+
+.secao-problema {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 5%;
+  min-height: 80vh;
+  gap: 30px;
+}
+
+.problema {
+  flex: 1;
+}
+
+.titulo-problema {
+  font-size: 3rem;
+  color: black;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.paragrafo-problema {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  color: #7f8c8d;
+}
+
+.botao-problema {
+  display: inline-block;
+  background-color: var(--primary-color);
+  color: white;
+  text-decoration: none;
+  padding: 15px 35px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+  transition: all 0.3s;
+}
+
+.imagem-problema {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.img-problema {
+  width: 100%;
+  max-width: 550px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   MODO ESCURO
+   Quando o JavaScript ativa a classe abaixo no body, as cores se invertem
+   ========================================================================== */
+body.modo-escuro {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+body.modo-escuro .titulo-problema {
+  color: #ffffff;
+}
+
+body.modo-escuro .paragrafo-problema {
+  color: #b0bec5;
+}
+
+body.modo-escuro .cabecalho {
+  background-color: rgba(20, 35, 100, 0.8);
+}
+
+body.modo-escuro .rodape {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+
+/* Garante uma transição suave ao trocar de cor */
+body,
+.titulo-problema,
+.paragrafo-problema,
+.cabecalho,
+.rodape {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+
+/* ==========================================================================
+   RESPONSIVIDADE (Telas de até 768px, como celulares e tablets)
+   ========================================================================== */
+@media (max-width: 768px) {
+
+  /* Ajusta o cabeçalho para empilhar os itens */
+  .cabecalho {
+    flex-direction: column;
+    padding: 15px;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .cabecalho-itens {
+    gap: 10px;
+  }
+
+  .cabecalho-itens-menu {
+    padding: 5px 10px;
+    font-size: 1rem;
+  }
+
+  /* Muda a seção principal de Lado a Lado para Um Embaixo do Outro */
+  .sessao-problema,
+  .secao-problema {
+    flex-direction: column-reverse;
+    /* Imagem fica em cima e o texto embaixo */
+    padding: 30px 5%;
+    text-align: center;
+    min-height: auto;
+  }
+
+  .titulo-problema {
+    font-size: 2rem;
+    /* Diminui o título para não cortar na tela do celular */
+  }
+
+  .img-problema {
+    max-width: 100%;
+    /* Faz a imagem ocupar a largura correta da tela */
+  }
 }
